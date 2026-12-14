@@ -1,0 +1,30 @@
+# The acme test kind (KIND-07 release builder, ../manifest.yaml pinned to
+# the release asset).
+schema: 1
+kind: acme
+version: 0.1.0
+modes: [tty, headless]
+install:
+  source: github:agentichive/acme-test-kind
+  asset: acme-{os}-{arch}.tar.gz
+  pin: sha256:8b1d4f6abc2076afe8e45193dc706c03653e887b60308337015e3b530a4a6443
+launch:
+  exec: acme
+  args: ["--model", "{{params.model}}"]
+  resume_args: ["--resume", "{{session_id}}"]
+  env: ["ACME_HOME={{home}}"]
+  update_lock:
+    args: ["--no-update"]
+    env: ["ACME_NO_AUTOUPDATE=1"]
+discover:
+  session_id: "@built-in/claude-projects"
+  interval_seconds: 5
+protocol: native-executor/v2
+headless:
+  adapter:
+    exec: acme-adapter
+    source: github:agentichive/acme-test-kind
+    asset: acme-adapter-{os}-{arch}
+    pin: sha256:0000000000000000000000000000000000000000000000000000000000000000
+parameters:
+  - {name: model, default: m1, description: "Model id"}
