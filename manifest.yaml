@@ -2,12 +2,12 @@
 # the release asset).
 schema: 1
 kind: acme
-version: 0.1.0
+version: 0.1.1
 modes: [tty, headless]
 install:
   source: github:agentichive/acme-test-kind
   asset: acme-{os}-{arch}.tar.gz
-  pin: sha256:8b1d4f6abc2076afe8e45193dc706c03653e887b60308337015e3b530a4a6443
+  pin: sha256:048fcbf3a4acc92e33acb1b1e65de02f773ebb87d67b30b47c47af5418a208da
 launch:
   exec: acme
   args: ["--model", "{{params.model}}"]
